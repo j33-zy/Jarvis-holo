@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#050b16">
+<title>JARVIS HOLO DESK 3.0</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;800&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--cyan:#35e7ff;--blue:#168dff;--gold:#ffc96b;--bg:#050b16;--panel:rgba(8,22,40,.82);--line:rgba(53,231,255,.28);--muted:#8ca9bf}
+*{box-sizing:border-box}html,body{margin:0;min-height:100%;background:radial-gradient(ellipse at 50% 0%,#102d48 0,#071321 42%,#030711 100%);color:#eafaff;font-family:Rajdhani,Arial,sans-serif}body{overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(rgba(53,231,255,.025) 1px,transparent 1px),linear-gradient(90deg,rgba(53,231,255,.025) 1px,transparent 1px);background-size:34px 34px;mask-image:linear-gradient(to bottom,#000,transparent 90%)}
+header{display:flex;align-items:center;justify-content:space-between;padding:15px 18px;border-bottom:1px solid var(--line);background:rgba(3,10,20,.78);position:sticky;top:0;z-index:5;backdrop-filter:blur(12px)}
+.brand{font:700 16px Orbitron;letter-spacing:2px;color:var(--cyan)}.brand small{display:block;font:11px Rajdhani;letter-spacing:4px;color:#9bb9cd;margin-top:4px}
+.status{font:600 11px Orbitron;color:#9af5ff;display:flex;align-items:center;gap:7px}.dot{width:7px;height:7px;border-radius:50%;background:#42ffb0;box-shadow:0 0 12px #42ffb0}
+main{max-width:1250px;margin:auto;padding:16px;display:grid;grid-template-columns:minmax(0,1.5fr) minmax(280px,.85fr);gap:14px}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:14px;box-shadow:0 0 25px rgba(0,174,255,.07),inset 0 0 22px rgba(0,174,255,.025);overflow:hidden}
+.panel-head{padding:12px 15px;border-bottom:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;font:600 12px Orbitron;letter-spacing:1.3px;color:var(--cyan)}
+.panel-body{padding:14px}.hero{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:15px 18px}.hero h1{font:700 clamp(20px,4vw,31px) Orbitron;margin:0 0 5px}.hero p{margin:0;color:var(--muted);font-size:15px}.clock{font:600 20px Orbitron;color:var(--cyan);text-align:right}.clock small{display:block;font:12px Rajdhani;color:var(--muted)}
+#viewer{height:390px;position:relative;background:radial-gradient(ellipse at center,#123b57 0,#071525 48%,#030812 100%);overflow:hidden}
+#viewer canvas{display:block;width:100%;height:100%}.viewer-hint{position:absolute;bottom:10px;left:12px;right:12px;text-align:center;color:#9bc6da;font-size:12px;pointer-events:none;text-shadow:0 1px 4px #000}
+.model-badge{position:absolute;top:12px;left:12px;padding:6px 9px;border:1px solid var(--line);border-radius:6px;background:#071827c9;color:var(--cyan);font:10px Orbitron}
+.controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+button{border:1px solid rgba(53,231,255,.4);background:linear-gradient(135deg,rgba(18,91,130,.4),rgba(6,27,48,.8));color:#eafaff;padding:10px 13px;border-radius:8px;font:600 12px Orbitron;letter-spacing:.4px;cursor:pointer;min-height:40px}
+button:active{transform:scale(.98)}button.primary{background:linear-gradient(120deg,#087eaa,#1253a2);border-color:#45eaff}button.gold{border-color:#d5a956;color:#ffda91}button:disabled{opacity:.45}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px}.metric{padding:11px;border:1px solid rgba(53,231,255,.16);border-radius:9px;background:rgba(3,15,28,.55)}.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{font:600 19px Orbitron;color:var(--cyan)}
+#log{height:165px;overflow:auto;font-size:13px;line-height:1.5;color:#b9d9e9;background:rgba(0,0,0,.2);padding:10px;border-radius:8px;white-space:pre-wrap}
+#cameraWrap{position:relative;background:#02060d;border-radius:9px;overflow:hidden;aspect-ratio:4/3}#camera{width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}#cameraState{position:absolute;bottom:8px;left:8px;background:#061626d9;padding:5px 8px;border-radius:5px;font-size:11px;color:var(--cyan)}
+input[type=file]{display:none}.file-label{display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(53,231,255,.4);border-radius:8px;padding:10px 13px;font:600 12px Orbitron;cursor:pointer;min-height:40px;background:#0b2940}
+footer{text-align:center;color:#64849b;font-size:11px;padding:12px 10px 22px}
+@media(max-width:850px){main{grid-template-columns:1fr;padding:10px}.hero{grid-column:auto}#viewer{height:340px}}
+@media(max-width:430px){header{padding:12px}.brand{font-size:13px}.hero{align-items:flex-start;flex-direction:column}.clock{text-align:left}#viewer{height:300px}.panel-body{padding:11px}button{font-size:10px;padding:9px}}
+</style>
+</head>
+<body>
+<header><div class="brand">JARVIS <span style="color:#fff">HOLO DESK</span><small>TACTICAL INTERFACE // 3.0</small></div><div class="status"><i class="dot"></i><span id="systemState">SYSTEM ONLINE</span></div></header>
+<main>
+<section class="panel hero"><div><h1>Good evening, operator.</h1><p>All systems standing by. Your holographic workspace is ready.</p></div><div class="clock"><span id="clock">--:--:--</span><small id="date">INITIALIZING</small></div></section>
+<section class="panel">
+ <div class="panel-head"><span>HOLO-SUIT LAB</span><span id="modelStatus">3D ENGINE STANDBY</span></div>
+ <div id="viewer"><div class="model-badge">HOLOGRAM // 01</div><div class="viewer-hint" id="viewerHint">Loading 3D workspace… Add your licensed Spider-Man .glb model to /models/spiderman.glb</div></div>
+ <div class="panel-body"><div class="controls">
+  <button class="primary" id="rotateBtn">ROTATION: ON</button><button id="explodeBtn">EXPLODE PARTS</button><button id="resetBtn">RESET MODEL</button><label class="file-label" for="modelFile">LOAD GLB</label><input id="modelFile" type="file" accept=".glb,.gltf">
+ </div><div class="controls"><button id="wireBtn">HOLOGRAM MODE</button><button id="zoomIn">ZOOM +</button><button id="zoomOut">ZOOM −</button></div></div>
+</section>
+<aside style="display:grid;gap:14px;align-content:start">
+ <section class="panel"><div class="panel-head"><span>JARVIS CORE</span><span>VOICE LINK</span></div><div class="panel-body">
+  <div class="grid2"><div class="metric"><span>CORE STATUS</span><strong id="coreStatus">READY</strong></div><div class="metric"><span>LOCAL TIME</span><strong id="timeMetric">--:--</strong></div></div>
+  <div class="controls"><button class="primary" id="speakBtn">TEST VOICE</button><button id="listenBtn">START LISTENING</button></div>
+  <p style="color:var(--muted);font-size:12px;margin-bottom:5px">Try: “Hello Jarvis”, “status report”, “rotate suit”, “explode suit”, “reset suit”, “what time is it”.</p>
+  <div id="log" aria-live="polite">JARVIS: Interface initialized. Voice and camera controls are ready when permissions are granted.</div>
+ </div></section>
+ <section class="panel"><div class="panel-head"><span>VISION & GESTURES</span><span id="visionStatus">STANDBY</span></div><div class="panel-body">
+  <div id="cameraWrap"><video id="camera" autoplay playsinline muted></video><div id="cameraState">CAMERA OFF</div></div>
+  <div class="controls"><button class="primary" id="cameraBtn">ENABLE CAMERA</button><button id="gestureBtn" disabled>GESTURES: OFF</button></div>
+  <p style="font-size:12px;color:var(--muted);margin-bottom:0">Camera runs only after you press Enable Camera. Gesture tracking requires an internet connection to load the hand-tracking library.</p>
+ </div></section>
+ <section class="panel"><div class="panel-head"><span>SYSTEM MONITOR</span><span>LOCAL DEVICE</span></div><div class="panel-body"><div class="grid2">
+  <div class="metric"><span>APP STATUS</span><strong>ACTIVE</strong></div><div class="metric"><span>NETWORK</span><strong id="network">CHECKING</strong></div>
+  <div class="metric"><span>SCREEN</span><strong id="screenSize">--</strong></div><div class="metric"><span>BATTERY</span><strong id="battery">N/A</strong></div>
+ </div></div></section>
+</aside>
+</main>
+<footer>JARVIS HOLO DESK 3.0 · Browser-based interface · Camera and microphone access are user-controlled</footer>
+<script type="module">
+import * as THREE from 'https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js';
+import { GLTFLoader } from 'https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/loaders/GLTFLoader.js';
+
+const $=id=>document.getElementById(id);
+const log=(s)=>{const el=$('log');el.textContent+='\\n'+s;el.scrollTop=el.scrollHeight};
+function speak(s){if(!('speechSynthesis'in window)){log('JARVIS: Speech synthesis is not supported in this browser.');return}speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(s);u.rate=1.02;u.pitch=.88;speechSynthesis.speak(u);log('JARVIS: '+s)}
+function tick(){const d=new Date();$('clock').textContent=d.toLocaleTimeString();$('date').textContent=d.toLocaleDateString(undefined,{weekday:'long',year:'numeric',month:'short',day:'numeric'});$('timeMetric').textContent=d.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'})}tick();setInterval(tick,1000);
+$('network').textContent=navigator.onLine?'ONLINE':'OFFLINE';$('screenSize').textContent=innerWidth+'×'+innerHeight;addEventListener('resize',()=>$('screenSize').textContent=innerWidth+'×'+innerHeight);
+addEventListener('online',()=>$('network').textContent='ONLINE');addEventListener('offline',()=>$('network').textContent='OFFLINE');
+if(navigator.getBattery){navigator.getBattery().then(b=>{const show=()=> $('battery').textContent=Math.round(b.level*100)+'%';show();b.addEventListener('levelchange',show)}).catch(()=>{})}
+
+const scene=new THREE.Scene();scene.fog=new THREE.Fog(0x061323,8,22);
+const camera=new THREE.PerspectiveCamera(45,1,.1,100);camera.position.set(0,1.2,5.5);
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.outputColorSpace=THREE.SRGBColorSpace;$('viewer').prepend(renderer.domElement);
+scene.add(new THREE.HemisphereLight(0x9beaff,0x06101c,2));
+const key=new THREE.PointLight(0x25cfff,32,18);key.position.set(2,3,4);scene.add(key);
+const rim=new THREE.PointLight(0x126dff,24,18);rim.position.set(-3,1,-3);scene.add(rim);
+const ringMat=new THREE.MeshBasicMaterial({color:0x26dfff,transparent:true,opacity:.55});
+for(let i=0;i<3;i++){const ring=new THREE.Mesh(new THREE.TorusGeometry(1.25+i*.24,.008,8,100),ringMat);ring.rotation.x=Math.PI/2;ring.position.y=-1.25+i*.03;scene.add(ring)}
+const grid=new THREE.GridHelper(8,36,0x167a9b,0x0b344a);grid.position.y=-1.28;scene.add(grid);
+let model=null,modelParts=[],autoRotate=true,exploded=false,wire=false,modelUrl=null;
+function resize(){const w=$('viewer').clientWidth,h=$('viewer').clientHeight;camera.aspect=w/h;camera.updateProjectionMatrix();renderer.setSize(w,h,false)}new ResizeObserver(resize).observe($('viewer'));resize();
+function disposeModel(){if(model){scene.remove(model);model.traverse(o=>{if(o.geometry)o.geometry.dispose();if(o.material){(Array.isArray(o.material)?o.material:[o.material]).forEach(m=>m.dispose())}});model=null;modelParts=[]}}
+function loadModel(url){disposeModel();$('modelStatus').textContent='LOADING MODEL';new GLTFLoader().load(url,g=>{model=g.scene;const box=new THREE.Box3().setFromObject(model),size=box.getSize(new THREE.Vector3()),center=box.getCenter(new THREE.Vector3());model.position.sub(center);const scale=2.5/Math.max(size.x,size.y,size.z);model.scale.setScalar(scale);model.traverse(o=>{if(o.isMesh){o.castShadow=true;o.material=o.material.clone();modelParts.push({obj:o,base:o.position.clone()});}});scene.add(model);$('modelStatus').textContent='MODEL ONLINE';$('viewerHint').textContent='Drag to rotate · Pinch or use zoom buttons · Use EXPLODE PARTS to inspect mesh sections';log('JARVIS: 3D model loaded successfully.');},undefined,e=>{$('modelStatus').textContent='MODEL NOT FOUND';$('viewerHint').textContent='No model found. Add a licensed Spider-Man GLB at models/spiderman.glb, or use LOAD GLB.';log('JARVIS: Model could not be loaded. Check the GLB file and path.')})}
+loadModel('./models/spiderman.glb');
+let pointer=null,lastX=0,lastY=0;renderer.domElement.addEventListener('pointerdown',e=>{pointer=e.pointerId;lastX=e.clientX;lastY=e.clientY;renderer.domElement.setPointerCapture(pointer)});renderer.domElement.addEventListener('pointermove',e=>{if(pointer===e.pointerId&&model){model.rotation.y+=(e.clientX-lastX)*.009;model.rotation.x+=(e.clientY-lastY)*.006;lastX=e.clientX;lastY=e.clientY}});renderer.domElement.addEventListener('pointerup',()=>pointer=null);
+function setExplode(v){exploded=v;if(!modelParts.length){log('JARVIS: Load a 3D model before using part separation.');return}modelParts.forEach((p,i)=>{const dir=p.base.clone().normalize();p.obj.position.copy(p.base).addScaledVector(dir,v?(0.18+(i%4)*.035):0,1)});$('explodeBtn').textContent=v?'ASSEMBLE PARTS':'EXPLODE PARTS';log(v?'JARVIS: Mesh sections separated for inspection.':'JARVIS: Mesh sections assembled.')}
+$('explodeBtn').onclick=()=>setExplode(!exploded);$('resetBtn').onclick=()=>{if(model){model.rotation.set(0,0,0);model.scale.setScalar(2.5/Math.max(new THREE.Box3().setFromObject(model).getSize(new THREE.Vector3()).length(),1))}setExplode(false);camera.position.set(0,1.2,5.5);log('JARVIS: View reset.')};
+$('rotateBtn').onclick=()=>{autoRotate=!autoRotate;$('rotateBtn').textContent='ROTATION: '+(autoRotate?'ON':'OFF')};
+$('wireBtn').onclick=()=>{wire=!wire;model?.traverse(o=>{if(o.isMesh){const mats=Array.isArray(o.material)?o.material:[o.material];mats.forEach(m=>{m.wireframe=wire;m.color.set(wire?0x36eaff:0xffffff);m.transparent=wire;m.opacity=wire?.8:1})}});$('wireBtn').textContent=wire?'STANDARD MODE':'HOLOGRAM MODE'};
+$('zoomIn').onclick=()=>camera.position.z=Math.max(2,camera.position.z-.4);$('zoomOut').onclick=()=>camera.position.z=Math.min(10,camera.position.z+.4);
+$('modelFile').onchange=e=>{const f=e.target.files[0];if(f){if(modelUrl)URL.revokeObjectURL(modelUrl);modelUrl=URL.createObjectURL(f);loadModel(modelUrl)}};
+function animate(){requestAnimationFrame(animate);if(model&&autoRotate&&!pointer)model.rotation.y+=.003;renderer.render(scene,camera)}animate();
+
+$('speakBtn').onclick=()=>speak('JARVIS online. All local interface systems are operational. How may I assist you?');
+let recognition=null,listening=false;
+const SpeechRecognition=window.SpeechRecognition||window.webkitSpeechRecognition;
+if(SpeechRecognition){recognition=new SpeechRecognition();recognition.continuous=false;recognition.interimResults=false;recognition.lang='en-US';recognition.onresult=e=>handleCommand(e.results[0][0].transcript);recognition.onerror=e=>{log('VOICE: '+e.error);listening=false;$('listenBtn').textContent='START LISTENING'};recognition.onend=()=>{listening=false;$('listenBtn').textContent='START LISTENING'}}
+function handleCommand(raw){const c=raw.toLowerCase();log('YOU: '+raw);if(c.includes('hello')||c.includes('jarvis'))speak('At your service.');else if(c.includes('status'))speak('JARVIS core is online. The holographic interface is active.');else if(c.includes('rotate')){autoRotate=!autoRotate;$('rotateBtn').textContent='ROTATION: '+(autoRotate?'ON':'OFF');speak('Rotation '+(autoRotate?'enabled':'disabled'))}else if(c.includes('explode')||c.includes('separate')){setExplode(true);speak('Mesh separation enabled.')}else if(c.includes('assemble')||c.includes('reset')){setExplode(false);if(model)model.rotation.set(0,0,0);speak('Model reset.')}else if(c.includes('time'))speak('The time is '+new Date().toLocaleTimeString());else if(c.includes('camera'))speak('Use the Enable Camera control to start the camera.');else speak('I heard you. This offline demo supports dashboard commands only. Connect an AI service to enable open-ended conversation.')}
+$('listenBtn').onclick=()=>{if(!recognition){log('VOICE: Speech recognition is unavailable. Try Chrome on Android over HTTPS.');return}if(!listening){try{recognition.start();listening=true;$('listenBtn').textContent='LISTENING…';log('VOICE: Listening.')}catch(e){log('VOICE: '+e.message)}}else recognition.stop()};
+
+let stream=null,gestureOn=false,handLandmarker=null,gestureLoop=null;
+$('cameraBtn').onclick=async()=>{if(stream){stream.getTracks().forEach(t=>t.stop());stream=null;$('camera').srcObject=null;$('cameraBtn').textContent='ENABLE CAMERA';$('cameraState').textContent='CAMERA OFF';$('visionStatus').textContent='STANDBY';$('gestureBtn').disabled=true;return}
+try{if(!navigator.mediaDevices?.getUserMedia)throw new Error('Camera requires HTTPS or localhost.');stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:'user'},audio:false});$('camera').srcObject=stream;$('cameraBtn').textContent='DISABLE CAMERA';$('cameraState').textContent='CAMERA ACTIVE';$('visionStatus').textContent='CAMERA ONLINE';$('gestureBtn').disabled=false;log('VISION: Camera enabled by user.')}catch(e){$('cameraState').textContent='CAMERA UNAVAILABLE';log('VISION: '+e.message+' Open the GitHub Pages HTTPS address and allow camera permission.')}};
+$('gestureBtn').onclick=async()=>{if(gestureOn){gestureOn=false;clearInterval(gestureLoop);$('gestureBtn').textContent='GESTURES: OFF';$('visionStatus').textContent='CAMERA ONLINE';return}
+try{$('visionStatus').textContent='LOADING HAND TRACKER';const vision=await import('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14');const fileset=await vision.FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@0.10.14/wasm');handLandmarker=await vision.HandLandmarker.createFromOptions(fileset,{baseOptions:{modelAssetPath:'https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/1/hand_landmarker.task',delegate:'GPU'},runningMode:'VIDEO',numHands:1});gestureOn=true;$('gestureBtn').textContent='GESTURES: ON';$('visionStatus').textContent='TRACKING';log('VISION: Hand tracking active. Open palm toggles rotation; closed hand pauses rotation.');let last=0;gestureLoop=setInterval(()=>{const v=$('camera');if(!gestureOn||v.readyState<2)return;const now=performance.now();if(now-last<100)return;last=now;try{const result=handLandmarker.detectForVideo(v,now);if(result.landmarks?.length){const lm=result.landmarks[0];const open=[8,12,16,20].filter((id,i)=>lm[id].y<lm[[6,10,14,18][i]].y).length;const want=open>=3;if(want!==autoRotate){autoRotate=want;$('rotateBtn').textContent='ROTATION: '+(autoRotate?'ON':'OFF')}}}catch(e){}},100)}catch(e){$('visionStatus').textContent='TRACKER ERROR';log('VISION: Could not load hand tracker. Check internet access and reload the page. '+e.message)}};
+</script>
+</body></html>
